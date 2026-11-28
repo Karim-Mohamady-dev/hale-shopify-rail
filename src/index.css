@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-sans); background: #0f0f10; color: #f4f4f5; }
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li, span, dd { text-wrap: pretty; }
+
+.rail-scroll { scrollbar-width: thin; scrollbar-color: #3f3f46 transparent; }
+.rail-scroll::-webkit-scrollbar { height: 8px; }
+.rail-scroll::-webkit-scrollbar-thumb { background: #3f3f46; border-radius: 999px; }
+.rail-scroll::-webkit-scrollbar-track { background: transparent; }
+
+@keyframes badge-pop { 0% { transform: scale(1); } 40% { transform: scale(1.6); } 100% { transform: scale(1); } }
+.badge-pop { animation: badge-pop 0.45s ease; }
+
+@keyframes sway { 0%, 100% { transform: rotate(-1deg); } 50% { transform: rotate(1deg); } }
+.garment-sway { transform-origin: top center; animation: sway 6s ease-in-out infinite; }
+.garment-sway:hover { animation-play-state: paused; }
+
+@keyframes glow-pulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.9; } }
+.rail-glow { animation: glow-pulse 4s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .garment-sway, .badge-pop, .rail-glow { animation: none; }
+}
